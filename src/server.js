@@ -53,6 +53,10 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
   const isProd = process.env.NODE_ENV === "production";
 
+  // if (isProd) {
+  // відправти помилку в сервіс помилок sendToSentry(err)
+  // }
+
   res.status(500).json({
     message: isProd ? "Server error" : err.stack,
   });
