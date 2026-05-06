@@ -1,4 +1,4 @@
-import { HttpError, isHttpError } from "http-errors";
+import { HttpError } from "http-errors";
 
 export const errorHandler = (err, req, res, next) => {
   const isProd = process.env.NODE_ENV === "production";

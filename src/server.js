@@ -16,6 +16,9 @@ app.use(
   }),
 );
 app.use(helmet());
+
+// Content-Type: application/json
+// Додає тіло запиту на req.body для контролерів
 app.use(express.json());
 
 app.use(studentsRoutes);
