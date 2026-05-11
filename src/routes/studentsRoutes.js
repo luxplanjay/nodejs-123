@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { celebrate } from "celebrate";
 import {
   createStudent,
   deleteStudent,
@@ -6,13 +7,32 @@ import {
   getStudents,
   updateStudent,
 } from "../controllers/studentsController.js";
+import {
+  createStudentSchema,
+  getStudentsSchema,
+  studentIdParamSchema,
+  updateStudentSchema,
+} from "../validations/studentsValidation.js";
 
 const router = Router();
 
-router.get("/students", getStudents);
-router.get("/students/:studentId", getStudentById);
-router.post("/students", createStudent);
-router.delete("/students/:studentId", deleteStudent);
-router.patch("/students/:studentId", updateStudent);
+// /students?page=1&perPage=5&gender=male&minAbvMark=4
+router.get("/students", celebrate(getStudentsSchema), getStudents);
+router.get(
+  "/students/:studentId",
+  celebrate(studentIdParamSchema),
+  getStudentById,
+);
+router.post("/students", celebrate(createStudentSchema), createStudent);
+router.delete(
+  "/students/:studentId",
+  celebrate(studentIdParamSchema),
+  deleteStudent,
+);
+router.patch(
+  "/students/:studentId",
+  celebrate(updateStudentSchema),
+  updateStudent,
+);
 
 export default router;
