@@ -4,9 +4,11 @@ import { isValidObjectId } from "mongoose";
 export const getStudentsSchema = {
   [Segments.QUERY]: Joi.object({
     page: Joi.number().integer().min(1),
-    perPage: Joi.number().integer().min(10).max(20),
+    perPage: Joi.number().integer().min(5).max(10),
     gender: Joi.string().valid("male", "female", "other"),
     minAvgMark: Joi.number().positive(),
+    minAge: Joi.number().integer().min(6).max(85),
+    search: Joi.string().trim().allow(""),
   }),
 };
 
