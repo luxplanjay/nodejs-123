@@ -13,10 +13,12 @@ import {
   studentIdParamSchema,
   updateStudentSchema,
 } from "../validations/studentsValidation.js";
+import { authenticate } from "../middleware/authenticate.js";
 
 const router = Router();
 
-// /students?page=1&perPage=5&gender=male&minAbvMark=4
+router.use("/students", authenticate);
+
 router.get("/students", celebrate(getStudentsSchema), getStudents);
 router.get(
   "/students/:studentId",
