@@ -125,6 +125,10 @@ export const requestResetEmail = async (req, res) => {
   res.status(200).json({ message: "Email sent" });
 };
 
+// my-app.com
+// support@my-app.com
+// no-reply@hru-hru.com.ua
+
 export const resetPassword = async (req, res) => {
   let payload;
   try {
